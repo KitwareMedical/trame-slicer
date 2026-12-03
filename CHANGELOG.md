@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v2.1.1 (2026-12-03)
+
+### Bug Fixes
+
+- **node_proxy**: Fix node storage in dataclass proxy
+  ([`e21c64d`](https://github.com/KitwareMedical/trame-slicer/commit/e21c64d73f1d011c3bd9f46c4c4658353d21032d))
+
+
 ## v2.1.0 (2026-11-21)
 
 ### Bug Fixes
