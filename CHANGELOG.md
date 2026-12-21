@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v2.1.2 (2026-12-21)
+
+### Bug Fixes
+
+- **multi-touch**: Fix multi-touch interaction
+  ([`77460e8`](https://github.com/KitwareMedical/trame-slicer/commit/77460e8f959cb1e0f11721944ff6bb845e36b3e0))
+
+
 ## v2.1.1 (2026-12-03)
 
 ### Bug Fixes
