@@ -38,6 +38,8 @@ from trame_slicer.views import (
     ViewType,
 )
 
+from .touch_interaction_adapter import TouchInteractionAdapter
+
 try:
     from trame_rca.schedulers import RcaVideoRenderScheduler
 except ImportError:
@@ -115,9 +117,11 @@ class RcaWindow(VtkRemoteControlledArea):
         self.active_view_cursor = active_view_cursor
         self.has_layer_dm_rw_to_buffer = hasattr(vtkMRMLLayerDisplayableManager, "RenderWindowBufferToImage")
         self.image_data = vtkImageData()
+        self._touch_adapter = TouchInteractionAdapter(self._iren)
 
     def process_interaction_event(self, event):
-        super().process_interaction_event(event)
+        if not self._touch_adapter.try_process_event(event):
+            super().process_interaction_event(event)
         with self.state:
             self.state[self.active_view_cursor] = CursorId.from_vtk_cursor_id(
                 self._vtk_render_window.GetCurrentCursor()
